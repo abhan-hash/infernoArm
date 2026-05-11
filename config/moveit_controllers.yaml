@@ -1,0 +1,13 @@
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names:
+    - arm_group_controller
+  arm_group_controller:
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+      - pitch_1_joint
+      - pitch_2_joint
+      - pitch_3_joint
+      - roll_joint

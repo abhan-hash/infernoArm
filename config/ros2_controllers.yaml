@@ -1,0 +1,22 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    # ONLY 'type' lives here
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    arm_group_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# Controller-specific params at TOP LEVEL (not under controller_manager)
+arm_group_controller:
+  ros__parameters:
+    joints:
+      - pitch_1_joint
+      - pitch_2_joint
+      - pitch_3_joint
+      - roll_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
